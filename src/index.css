@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Fluent 2 / Windows 11 design tokens.
+   Values follow the WinUI theme resources so the app sits naturally
+   on top of the Mica backdrop.
+   ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  /* Accent palette (overridden at runtime with the Windows accent). */
+  --accent-l3: #99ebff;
+  --accent-l2: #4cc2ff;
+  --accent-l1: #0091f8;
+  --accent-base: #0078d4;
+  --accent-d1: #005fb8;
+  --accent-d2: #003e92;
+  --accent-d3: #001a68;
+
+  --accent: var(--accent-d1);
+  --accent-hover: color-mix(in srgb, var(--accent-d1) 90%, transparent);
+  --accent-pressed: color-mix(in srgb, var(--accent-d1) 80%, transparent);
+  --accent-text: var(--accent-d2);
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent-base) 12%, transparent);
+
+  --fg: rgb(0 0 0 / 0.896);
+  --fg2: rgb(0 0 0 / 0.606);
+  --fg3: rgb(0 0 0 / 0.446);
+  --fg-disabled: rgb(0 0 0 / 0.361);
+
+  --solid-base: #f3f3f3;
+  --layer: rgb(255 255 255 / 0.5);
+  --layer-stroke: rgb(0 0 0 / 0.0578);
+  --card: rgb(255 255 255 / 0.7);
+  --card-hover: rgb(249 249 249 / 0.5);
+  --card-secondary: rgb(246 246 246 / 0.5);
+  --card-stroke: rgb(0 0 0 / 0.0578);
+  --control: rgb(255 255 255 / 0.7);
+  --control-hover: rgb(249 249 249 / 0.5);
+  --control-pressed: rgb(249 249 249 / 0.3);
+  --control-input: rgb(255 255 255 / 0.85);
+  --control-input-focus: #ffffff;
+  --control-stroke: rgb(0 0 0 / 0.0578);
+  --control-stroke-bottom: rgb(0 0 0 / 0.1622);
+  --subtle-hover: rgb(0 0 0 / 0.0373);
+  --subtle-pressed: rgb(0 0 0 / 0.0241);
+  --divider: rgb(0 0 0 / 0.0803);
+  --flyout: rgb(252 252 252 / 0.92);
+  --flyout-stroke: rgb(0 0 0 / 0.0578);
+  --smoke: rgb(0 0 0 / 0.3);
+  --scroll-thumb: rgb(0 0 0 / 0.3);
+  --log-bg: rgb(255 255 255 / 0.55);
+
+  --success: #0f7b0f;
+  --success-bg: #dff6dd;
+  --caution: #9d5d00;
+  --caution-bg: #fff4ce;
+  --critical: #c42b1c;
+  --critical-bg: #fde7e9;
+  --neutral: rgb(0 0 0 / 0.446);
+
+  --shadow-card: 0 2px 4px rgb(0 0 0 / 0.04);
+  --shadow-flyout: 0 8px 16px rgb(0 0 0 / 0.14);
+  --shadow-dialog: 0 32px 64px rgb(0 0 0 / 0.1876), 0 2px 21px rgb(0 0 0 / 0.1474);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent: var(--accent-l2);
+  --accent-hover: color-mix(in srgb, var(--accent-l2) 90%, transparent);
+  --accent-pressed: color-mix(in srgb, var(--accent-l2) 80%, transparent);
+  --accent-text: var(--accent-l3);
+  --on-accent: #000000;
+  --accent-soft: color-mix(in srgb, var(--accent-l2) 16%, transparent);
+
+  --fg: #ffffff;
+  --fg2: rgb(255 255 255 / 0.786);
+  --fg3: rgb(255 255 255 / 0.544);
+  --fg-disabled: rgb(255 255 255 / 0.363);
+
+  --solid-base: #202020;
+  --layer: rgb(58 58 58 / 0.3);
+  --layer-stroke: rgb(0 0 0 / 0.1);
+  --card: rgb(255 255 255 / 0.0512);
+  --card-hover: rgb(255 255 255 / 0.0837);
+  --card-secondary: rgb(255 255 255 / 0.0326);
+  --card-stroke: rgb(255 255 255 / 0.0698);
+  --control: rgb(255 255 255 / 0.0605);
+  --control-hover: rgb(255 255 255 / 0.0837);
+  --control-pressed: rgb(255 255 255 / 0.0326);
+  --control-input: rgb(255 255 255 / 0.0605);
+  --control-input-focus: rgb(30 30 30 / 0.7);
+  --control-stroke: rgb(255 255 255 / 0.0698);
+  --control-stroke-bottom: rgb(255 255 255 / 0.0928);
+  --subtle-hover: rgb(255 255 255 / 0.0605);
+  --subtle-pressed: rgb(255 255 255 / 0.0419);
+  --divider: rgb(255 255 255 / 0.0837);
+  --flyout: rgb(44 44 44 / 0.96);
+  --flyout-stroke: rgb(0 0 0 / 0.2);
+  --smoke: rgb(0 0 0 / 0.3);
+  --scroll-thumb: rgb(255 255 255 / 0.3);
+  --log-bg: rgb(0 0 0 / 0.22);
+
+  --success: #6ccb5f;
+  --success-bg: #393d1b;
+  --caution: #fce100;
+  --caution-bg: #433519;
+  --critical: #ff99a4;
+  --critical-bg: #442726;
+  --neutral: rgb(255 255 255 / 0.544);
+
+  --shadow-card: 0 2px 4px rgb(0 0 0 / 0.13);
+  --shadow-flyout: 0 8px 16px rgb(0 0 0 / 0.26);
+  --shadow-dialog: 0 32px 64px rgb(0 0 0 / 0.37), 0 2px 21px rgb(0 0 0 / 0.37);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+
+  --color-fg: var(--fg);
+  --color-fg2: var(--fg2);
+  --color-fg3: var(--fg3);
+  --color-fg-disabled: var(--fg-disabled);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-layer: var(--layer);
+  --color-layer-stroke: var(--layer-stroke);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-card-secondary: var(--card-secondary);
+  --color-card-stroke: var(--card-stroke);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-control-pressed: var(--control-pressed);
+  --color-control-input: var(--control-input);
+  --color-control-input-focus: var(--control-input-focus);
+  --color-control-stroke: var(--control-stroke);
+  --color-control-stroke-bottom: var(--control-stroke-bottom);
+  --color-subtle-hover: var(--subtle-hover);
+  --color-subtle-pressed: var(--subtle-pressed);
+  --color-divider: var(--divider);
+  --color-flyout: var(--flyout);
+  --color-flyout-stroke: var(--flyout-stroke);
+  --color-smoke: var(--smoke);
+  --color-log: var(--log-bg);
+  --color-solid: var(--solid-base);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-caution: var(--caution);
+  --color-caution-bg: var(--caution-bg);
+  --color-critical: var(--critical);
+  --color-critical-bg: var(--critical-bg);
+  --color-neutral: var(--neutral);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-flyout: var(--shadow-flyout);
+  --shadow-dialog: var(--shadow-dialog);
+
+  --ease-fluent: cubic-bezier(0, 0, 0, 1);
+  --ease-fluent-in: cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+/* ------------------------------------------------------------------ */
+
+/* In the base layer so Tailwind utilities (e.g. outline-none) still win. */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  /* No Mica (Windows 10, or a plain browser): fall back to a solid base. */
+  html.no-mica body {
+    background: var(--solid-base);
+  }
+
+  .selectable,
+  input,
+  textarea {
+    user-select: text;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+
+  button {
+    cursor: default;
+  }
+}
+
+/* Fluent-style overlay scrollbars */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 4px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 3px;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Segoe Fluent Icons glyphs for the caption buttons */
+.caption-glyph {
+  font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets";
+  font-size: 10px;
+  line-height: 1;
+}
+
+@keyframes fluent-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fluent-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fluent-flyout-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fluent-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ring-dash {
+  0% {
+    stroke-dasharray: 1 200;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 60 200;
+    stroke-dashoffset: -14;
+  }
+  100% {
+    stroke-dasharray: 60 200;
+    stroke-dashoffset: -62;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 0%, transparent);
+  }
+}
+
+.animate-page {
+  /* "backwards", not "both": a lingering transform would become the containing
+     block of fixed-position children (Monaco suggestions, hovers) and shift them. */
+  animation: fluent-fade-in 0.33s var(--ease-fluent) backwards;
+}
+.animate-pop {
+  animation: fluent-pop-in 0.2s var(--ease-fluent) backwards;
+}
+.animate-flyout {
+  animation: fluent-flyout-in 0.18s var(--ease-fluent) backwards;
+}
+.animate-toast {
+  animation: fluent-toast-in 0.3s var(--ease-fluent) backwards;
+}
+
+/* Console output */
+.log-line-step {
+  color: var(--accent-text);
+}
+.log-line-err {
+  color: var(--critical);
+}
+.log-line-ok {
+  color: var(--success);
+}
+
+/* Monaco sits on our layers: keep its chrome out of the way */
+.monaco-host .monaco-editor,
+.monaco-host .monaco-editor .margin,
+.monaco-host .monaco-editor-background {
+  background-color: transparent !important;
+}
+.monaco-host .monaco-editor .monaco-editor-background {
+  background-color: transparent !important;
+}

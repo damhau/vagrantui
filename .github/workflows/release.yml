@@ -1,0 +1,65 @@
+# Push a tag like v0.2.0 (matching the version in tauri.conf.json) to build,
+# sign and publish a GitHub release with:
+#   Vagrantui_<version>_x64-setup.exe      installer
+#   Vagrantui_<version>_x64*.exe           portable app (single file)
+#   *.sig + latest.json                    used by the in-app updater
+#
+# One-time setup, repository Settings > Secrets and variables > Actions:
+#   TAURI_SIGNING_PRIVATE_KEY           contents of %USERPROFILE%\.tauri\vagrantui.key
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  leave unset unless the key has a password
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            throw "Tag ${{ github.ref_name }} does not match version $version in src-tauri/tauri.conf.json"
+          }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: v__VERSION__
+          releaseName: Vagrantui v__VERSION__
+          releaseBody: |
+            **Install:** download `Vagrantui_*_x64-setup.exe` and run it (no admin rights needed).
+            **Portable:** download the other `.exe` and run it from anywhere.
+            Already installed? Vagrantui offers the update itself (Settings > Updates).
+
+            Needs Windows 10/11, Vagrant on PATH and Hyper-V. The app isn't code-signed yet, so
+            SmartScreen may warn on first run: "More info" > "Run anyway".
+          releaseDraft: false
+          prerelease: false
+          uploadPlainBinary: true
